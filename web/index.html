@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>부산시 2027년 예산안 | 미래 대전환의 중심, 해양수도 부산!</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-badge">BUSAN 2027</span>
+        <span class="brand-title">부산시 2027년 예산안 브리핑</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 섹션">
+        <a href="#budget">총괄·재원 규모</a>
+        <a href="#pillars">4대 투자 분야</a>
+        <a href="#explorer">주요 사업 탐색</a>
+        <a href="#media">모션 영상 · PDF</a>
+      </nav>
+      <a href="./assets/summary.pdf" download="11-9(월) 보도자료 요약.pdf" class="btn btn-red">
+        요약 PDF 다운로드
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Wave Cover -->
+  <section id="top" class="hero">
+    <div class="hero-edge-tab" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div>
+        <span class="hero-kicker">2026년 11월 9일(월) 보도자료 요약</span>
+        <h1 class="hero-title">미래 대전환의 중심,<br />해양수도 부산!</h1>
+        <p class="hero-subtitle">
+          안정적인 재정운용 기조와 적정 수준의 관리채무비율을 유지하면서,
+          해양수도·AI·관광·생활체육 등 미래 대전환 핵심 분야에 2027년 본예산을 전략적으로 배분했습니다.
+        </p>
+        <div class="hero-actions">
+          <a href="./assets/summary.pdf" download="11-9(월) 보도자료 요약.pdf" class="btn btn-white">
+            요약 PDF 다운로드 (1.47 MB)
+          </a>
+          <a href="#media" class="btn btn-outline-white" id="heroPlayBtn">
+            모션 그래픽 영상 보기
+          </a>
+        </div>
+        <div class="hero-meta">
+          담당부서: 부산광역시 예산담당관 예산총괄팀 (과장 이창수 · 팀장 김성룡 · 담당자 고희관) · 11월 11일 시의회 제출
+        </div>
+      </div>
+
+      <div class="hero-kpi-grid">
+        <div class="hero-kpi-card wide">
+          <div class="kpi-label">2027년도 본예산 총계</div>
+          <div class="kpi-value">19조 3,513억 원</div>
+          <div class="kpi-delta">전년 당초(17조 9,311억 원) 대비 +1조 4,202억 원 (+7.9%)</div>
+        </div>
+        <div class="hero-kpi-card">
+          <div class="kpi-label">일반회계</div>
+          <div class="kpi-value">15조 5,276억</div>
+          <div class="kpi-delta">구성비 80.2% (+7.8%)</div>
+        </div>
+        <div class="hero-kpi-card">
+          <div class="kpi-label">특별회계</div>
+          <div class="kpi-value">3조 8,237억</div>
+          <div class="kpi-delta">구성비 19.8% (+8.4%)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sweeping White Wave Ribbon -->
+    <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,48 C320,124 640,-8 1040,56 C1220,85 1350,74 1440,52 L1440,120 L0,120 Z" fill="#FFFEFF" />
+    </svg>
+  </section>
+
+  <div class="dual-bar" aria-hidden="true">
+    <div class="dual-bar-red"></div>
+    <div class="dual-bar-charcoal"></div>
+  </div>
+
+  <!-- Section 1: Budget Overview & Revenue Breakdown -->
+  <section id="budget" class="section">
+    <div class="section-edge-tab" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">01 · BUDGET OVERVIEW</div>
+          <h2 class="section-title">예산안 총괄 및 재원별 규모</h2>
+        </div>
+        <div class="tab-group" role="tablist" aria-label="예산 구분">
+          <button class="tab-btn active" data-budget-tab="total" role="tab" aria-selected="true">총괄 규모 (회계별)</button>
+          <button class="tab-btn" data-budget-tab="revenue" role="tab" aria-selected="false">재원별 규모 (세입)</button>
+        </div>
+      </div>
+
+      <div class="budget-split">
+        <div class="editorial-table-wrap">
+          <table class="editorial-table" id="budgetTable">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>2027년도(안)</th>
+                <th>구성비</th>
+                <th>2026년도 당초</th>
+                <th>증감액</th>
+                <th>증감률</th>
+              </tr>
+            </thead>
+            <tbody id="budgetTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="chart-panel">
+          <h3 class="chart-panel-title" id="chartTitle">2026년 vs 2027년 규모 비교</h3>
+          <div class="chart-legend">
+            <span><i class="legend-dot" style="background: var(--brand-red);"></i>2027년도(안)</span>
+            <span><i class="legend-dot" style="background: var(--ink-charcoal);"></i>2026년도 당초</span>
+          </div>
+          <div id="budgetBars"></div>
+          <div class="callout-note">
+            ※ 일반회계 국고보조금은 <strong>6조 3,908억 원</strong>으로 전년(5조 7,848억 원) 대비 <strong>10.5% 증가</strong>했습니다. 지방채(8,250억 원) 외 지역개발기금 350억 원은 별도입니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 4 Core Investment Pillars -->
+  <section id="pillars" class="section section-blush">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">02 · FOUR CORE PILLARS</div>
+          <h2 class="section-title">4대 중점 투자 분야</h2>
+        </div>
+        <p class="section-desc">
+          각 투자 분야 카드를 클릭하면 4개 중점추진과제별 예산과 핵심 사업 내역을 확인할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="pillar-grid" id="pillarSelector" role="tablist" aria-label="4대 중점 투자 분야"></div>
+
+      <div class="pillar-detail-box" id="pillarDetailBox">
+        <div class="pillar-detail-aside" id="pillarAside"></div>
+        <div class="pillar-sub-list" id="pillarSubList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive Policy Explorer -->
+  <section id="explorer" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">03 · POLICY EXPLORER</div>
+          <h2 class="section-title">주요 신규 · 확대 · 마무리 사업 탐색</h2>
+        </div>
+        <p class="section-desc">
+          보도자료 요약에 수록된 핵심 사업을 분야·구분·키워드로 필터링해 보세요.
+        </p>
+      </div>
+
+      <div class="explorer-controls">
+        <div class="filter-pills" id="pillarFilterPills">
+          <button class="pill-btn active" data-pillar="all">전체 분야</button>
+          <button class="pill-btn" data-pillar="해양수도">① 해양수도</button>
+          <button class="pill-btn" data-pillar="혁신경제">② 혁신경제</button>
+          <button class="pill-btn" data-pillar="균형성장">③ 균형성장</button>
+          <button class="pill-btn" data-pillar="시민행복">④ 시민행복</button>
+        </div>
+
+        <div class="filter-pills" id="statusFilterPills">
+          <button class="pill-btn active" data-status="all">전체 구분</button>
+          <button class="pill-btn" data-status="신규">신규</button>
+          <button class="pill-btn" data-status="확대">확대</button>
+          <button class="pill-btn" data-status="마무리">마무리</button>
+        </div>
+
+        <input type="search" id="policySearch" class="search-input" placeholder="사업명·내용 검색 (예: AI, 청년, 패스, 어린이)..." aria-label="사업 검색" />
+      </div>
+
+      <div class="policy-cards-grid" id="policyCardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Section 4: Motion Video & Summary PDF Download -->
+  <section id="media" class="section section-charcoal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">04 · MOTION GRAPHIC &amp; DOWNLOAD</div>
+          <h2 class="section-title">홍보 모션 그래픽 영상 &amp; 요약 PDF</h2>
+        </div>
+      </div>
+
+      <div class="media-split">
+        <div class="video-frame">
+          <video id="motionVideo" controls preload="metadata" playsinline>
+            <source src="./assets/motion.mp4?v=3" type="video/mp4" />
+            브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+          </video>
+          <div class="video-caption">
+            <span>모션 그래픽 영상 (`motion.mp4`)</span>
+            <button type="button" class="btn btn-red" id="togglePlayBtn" style="padding: 0.4rem 0.9rem; font-size: 0.82rem;">재생 / 일시정지</button>
+          </div>
+        </div>
+
+        <div class="download-card">
+          <div>
+            <div class="section-kicker">OFFICIAL SUMMARY PDF</div>
+            <h3>11-9(월) 보도자료 요약.pdf</h3>
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin: 0 0 1rem;">
+              2027년도 부산시 본예산 총괄·재원별 규모와 4대 중점 투자 분야 핵심 내용을 담은 공식 요약 PDF입니다.
+            </p>
+            <ul class="doc-meta-list">
+              <li><span>배포일</span><span>2026년 11월 9일(월)</span></li>
+              <li><span>담당부서</span><span>부산광역시 예산담당관</span></li>
+              <li><span>총 예산 규모</span><span>19조 3,513억 원 (+7.9%)</span></li>
+              <li><span>파일 형식</span><span>PDF (1.47 MB)</span></li>
+            </ul>
+          </div>
+          <a href="./assets/summary.pdf" download="11-9(월) 보도자료 요약.pdf" class="btn btn-red" style="width: 100%; padding: 0.9rem;">
+            요약 PDF 파일 다운로드
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="dual-bar" aria-hidden="true">
+      <div class="dual-bar-red"></div>
+      <div class="dual-bar-charcoal"></div>
+    </div>
+    <div class="footer-inner">
+      <span>출처: 부산광역시 2027년 예산안 보도자료 요약 (`11-9(월) 보도자료 요약.pdf`)</span>
+      <span>Design System: High-Contrast Editorial Brand Deck (`부산단디고딕B`)</span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
